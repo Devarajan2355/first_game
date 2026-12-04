@@ -19,6 +19,7 @@ function draw(){
   drawBullets();drawParticles();drawMuzzleFlash();
   ctx.globalCompositeOperation='source-over';
   drawLighting(sx,sy);
+  drawHazards();
   drawDamageText();
   drawVignette(w,h);
   drawHUD(w,h,C);
