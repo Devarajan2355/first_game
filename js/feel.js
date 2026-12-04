@@ -1,7 +1,7 @@
 // feel.js - combos, popup text, slow motion on the last kill, phone vibration
 let comboN=0,comboT=0,slowT=0,POP=[];
 function pop(s,c){POP.push({s,c:c||'#fff',l:1.3,m:1.3});if(POP.length>3)POP.shift()}
-function vib(ms){try{if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+function vib(ms){try{if(SET.vib&&typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function resetFeel(){comboN=0;comboT=0;slowT=0;POP=[]}
 function onKill(){
   vib(25);comboN=comboT>0?comboN+1:1;comboT=3;
