@@ -20,6 +20,7 @@ function draw(){
   ctx.globalCompositeOperation='source-over';
   drawLighting(sx,sy);
   drawHazards();
+  drawGadgets();
   drawDamageText();
   drawVignette(w,h);
   drawHUD(w,h,C);
