@@ -6,7 +6,7 @@ function resetGun(){Object.assign(GUN,GUN0)}
 
 function tryFire(aon){
   if((mouse.down||aon||keys[' '])&&P.cd<=0&&ammo>0){
-    ammo--;sfx('shot');P.cd=GUN.rate;P.fl=.06;shake=Math.max(shake,1.5);
+    ammo--;sfx('shot');if(!GUN.sil)makeNoise(P.x,P.y,380);P.cd=GUN.rate;P.fl=.06;shake=Math.max(shake,1.5);
     B.push({x:P.x+Math.cos(P.a)*16,y:P.y+Math.sin(P.a)*16,vx:Math.cos(P.a)*GUN.speed,vy:Math.sin(P.a)*GUN.speed});
   }
 }
