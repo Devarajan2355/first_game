@@ -8,9 +8,10 @@ let dpr=1,z=1,camX=0,camY=0,usedMouse=false;
 const keys={},mouse={x:0,y:0,down:false},sticks={};
 let DT=[],KF=[];
 try{best=+localStorage.getItem('sa_best')||0}catch(e){}
+const SET={vib:true,perf:false,vol:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('sa_set')||'{}'))}catch(e){}
 
 function rs(){
-  dpr=Math.min(2,devicePixelRatio||1);
+  dpr=Math.min(SET.perf?1:2,devicePixelRatio||1);
   cv.width=dk.width=innerWidth*dpr;cv.height=dk.height=innerHeight*dpr;
   cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
   z=Math.max(.8,Math.min(1.5,Math.min(innerWidth,innerHeight)/450));
