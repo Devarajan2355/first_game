@@ -8,7 +8,7 @@ function segDist(px,py,a){
   const dx=a.x2-a.x1,dy=a.y2-a.y1,k=Math.max(0,Math.min(1,((px-a.x1)*dx+(py-a.y1)*dy)/(dx*dx+dy*dy)));
   return Math.hypot(px-(a.x1+dx*k),py-(a.y1+dy*k));
 }
-function laserOn(l){return (t+l.ph)%3.2<1.4}
+function laserOn(l){return EMP<=0&&(t+l.ph)%3.2<1.4}
 function genHazards(g){
   CAM=[];LAS=[];
   const inRoom=r=>g.sx>=r.x0*T&&g.sx<(r.x1+1)*T&&g.sy>=r.y0*T&&g.sy<(r.y1+1)*T;
@@ -42,7 +42,7 @@ function updateHazards(dt){
     c.cd-=dt;c.a=c.base+.9*Math.sin(t*c.sp+c.ph);
     const dx=P.x-c.x,dy=P.y-c.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
     const da=Math.abs(Math.atan2(Math.sin(ang-c.a),Math.cos(ang-c.a)));
-    c.see=d<230&&da<.45&&los(c.x,c.y,P.x,P.y);
+    c.see=EMP<=0&&d<230&&da<.45&&los(c.x,c.y,P.x,P.y)&&!smoked(c.x,c.y,P.x,P.y);
     if(c.see&&c.cd<=0){c.cd=10;alertAll('CAMERA SPOTTED YOU!');pop('CAMERA ALERT','#ff4d5e')}
     for(let i=B.length-1;i>=0;i--)if(Math.hypot(B[i].x-c.x,B[i].y-c.y)<14){
       B.splice(i,1);c.hp--;sfx('hit');spark(c.x,c.y,'#ffd84d',8);
@@ -58,7 +58,7 @@ function updateHazards(dt){
 function drawHazards(){
   ctx.lineCap='round';
   for(const l of LAS){
-    const on=laserOn(l),warn=!on&&(t+l.ph)%3.2>2.7&&Math.floor(t*12)%2===0;
+    const on=laserOn(l),warn=!on&&EMP<=0&&(t+l.ph)%3.2>2.7&&Math.floor(t*12)%2===0;
     ctx.fillStyle='#667';ctx.fillRect(l.x1-4,l.y1-4,8,8);ctx.fillRect(l.x2-4,l.y2-4,8,8);
     ctx.beginPath();ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);
     ctx.globalCompositeOperation='lighter';
@@ -69,7 +69,7 @@ function drawHazards(){
   }
   for(const c of CAM){
     if(c.dead){ctx.fillStyle='#333';ctx.fillRect(c.x-5,c.y-5,10,10);continue}
-    ctx.fillStyle=c.see?'rgba(255,50,50,.32)':'rgba(255,210,60,.13)';
+    ctx.fillStyle=EMP>0?'rgba(77,210,255,.05)':c.see?'rgba(255,50,50,.32)':'rgba(255,210,60,.13)';
     ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,230,c.a-.45,c.a+.45);ctx.closePath();ctx.fill();
     ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);
     ctx.fillStyle='#889';ctx.fillRect(-7,-6,14,12);ctx.fillStyle=c.see?'#f33':'#4f4';ctx.fillRect(4,-2,5,4);
