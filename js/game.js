@@ -8,12 +8,12 @@ function startLevel(){
   hasDoc=false;spotted=false;
   if(lvl>1)hp=Math.min(maxHp,hp+25);
   ammo=Math.max(ammo,30);
-  B=[];EB=[];PS=[];DT=[];KF=[];buildMap();resetFeel();genHazards(g);
+  B=[];EB=[];PS=[];DT=[];KF=[];buildMap();resetFeel();genHazards(g);initGadgets(g);
   PK=g.pk;
   E=g.es.map(p=>({x:p.x1,y:p.y1,a:0,pts:[p.x1,p.y1,p.x2,p.y2],tg:1,hp:p.hp,mh:p.hp,st:0,lost:0,cd:1,fl:0,spd:p.spd,col:p.col}));
 }
 function newGame(i){
-  cIdx=i;score=0;lvl=1;maxHp=100;hp=100;ammo=0;streak=0;resetGun();resetUpgrades();
+  cIdx=i;score=0;lvl=1;maxHp=100;hp=100;ammo=0;streak=0;resetGun();resetUpgrades();resetGadgets();
   startLevel();state='play';
   $('menu').classList.add('hide');$('msg').classList.add('hide');
   toast(COUNTRIES[i].op);
@@ -29,6 +29,7 @@ function update(dt){
   updatePickups();
   updateTerminal(dt);
   updateHazards(dt);
+  updateGadgets(dt);
   updateFeel(dt);
   checkMission();
   audioTick(dt);
