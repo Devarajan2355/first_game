@@ -8,10 +8,10 @@ function updateEnemies(dt){
     e.fl-=dt;e.cd-=dt;
     const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
     const da=Math.abs(Math.atan2(Math.sin(ang-e.a),Math.cos(ang-e.a)));
-    const see=d<260&&(e.st||da<.6)&&los(e.x,e.y,P.x,P.y);
+    const see=d<SIGHT&&(e.st||da<.6)&&los(e.x,e.y,P.x,P.y);
     if(see){if(!e.st)shake=Math.max(shake,4);e.st=1;e.lost=3;spotted=true}
     else if(e.st){e.lost-=dt;if(e.lost<=0)e.st=0}
-    const sp=(60+lvl*6)*C.spd;
+    const sp=(60+lvl*6)*C.spd*(e.spd||1);
     if(e.st){
       anyAlert=true;
       const diff=Math.atan2(Math.sin(ang-e.a),Math.cos(ang-e.a));
