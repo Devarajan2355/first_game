@@ -37,6 +37,9 @@ function drawHUD(w,h,C){
   ctx.textAlign='left';ctx.font='bold 13px system-ui,sans-serif';ctx.fillStyle=al?'#ff4d5e':'#ffd84d';
   ctx.fillText(al?'ALERT! You were spotted':(hasDoc?'Reach the green extraction zone':(term.done?'Vault open! Grab the documents':'Find the terminal and hack the vault')),10,148);
   if(msgT>0){ctx.globalAlpha=Math.min(1,msgT);ctx.fillStyle='#fff';ctx.font='bold 18px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(msgTxt,w/2,h*.3);ctx.globalAlpha=1}
+  ctx.textAlign='center';
+  for(const p of POP){const k=1-p.l/p.m;ctx.globalAlpha=Math.min(1,p.l*2.5);ctx.fillStyle=p.c;ctx.font='bold '+(20+Math.max(0,.25-k)*60)+'px system-ui,sans-serif';ctx.fillText(p.s,w/2,h*.38-k*30)}
+  ctx.globalAlpha=1;
   // touch control hints
   if('ontouchstart' in window){
     const hasL=Object.values(sticks).some(s=>s.side==='L'),hasR=Object.values(sticks).some(s=>s.side==='R');
