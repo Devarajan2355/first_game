@@ -1,7 +1,7 @@
 // utils.js - collision, movement, line of sight, drawing helpers
 
 // ---- Map helpers ----
-function solid(tx,ty){return tx<0||ty<0||tx>=W||ty>=H||grid[ty*W+tx]===1}
+function solid(tx,ty){return tx<0||ty<0||tx>=W||ty>=H||grid[ty*W+tx]>0}
 function blocked(x,y,r){
   const a=Math.floor((x-r)/T),b=Math.floor((x+r)/T),c=Math.floor((y-r)/T),d=Math.floor((y+r)/T);
   return solid(a,c)||solid(b,c)||solid(a,d)||solid(b,d);
