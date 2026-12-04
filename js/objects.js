@@ -6,7 +6,7 @@ function updatePickups(){
     const k=PK[i];
     if(Math.hypot(k.x-P.x,k.y-P.y)<20){
       if(k.t==='a'){ammo+=GUN.pickup;toast('+'+GUN.pickup+' ammo')}else{hp=Math.min(maxHp,hp+35);toast('+35 health')}
-      PK.splice(i,1);
+      sfx('pick');PK.splice(i,1);
     }
   }
 }
@@ -14,15 +14,15 @@ function updatePickups(){
 function checkMission(){
   const C=COUNTRIES[cIdx];
   // objective
-  if(!hasDoc&&Math.hypot(doc.x-P.x,doc.y-P.y)<26){hasDoc=true;score+=500;toast('Documents secured! Return to extraction.')}
+  if(!hasDoc&&Math.hypot(doc.x-P.x,doc.y-P.y)<26){hasDoc=true;score+=500;sfx('good');toast('Documents secured! Return to extraction.')}
   if(hasDoc&&Math.hypot(exit.x-P.x,exit.y-P.y)<34){
     const bonus=1000+(spotted?0:500);score+=bonus;
     if(score>best){best=score;try{localStorage.setItem('sa_best',best)}catch(e){}}
-    showMsg('MISSION COMPLETE','Bonus +'+bonus+(spotted?'':' (stealth!)')+'  |  Score '+score+'\nIntel: '+C.fact+'\n\nChoose an upgrade:','Next mission',()=>{lvl++;startLevel();state='play';$('msg').classList.add('hide')},pickUpgrades());
+    sfx('win');showMsg('MISSION COMPLETE','Bonus +'+bonus+(spotted?'':' (stealth!)')+'  |  Score '+score+'\nIntel: '+C.fact+'\n\nChoose an upgrade:','Next mission',()=>{lvl++;startLevel();state='play';$('msg').classList.add('hide')},pickUpgrades());
   }
   if(hp<=0){
     hp=0;if(score>best){best=score;try{localStorage.setItem('sa_best',best)}catch(e){}}
-    showMsg('MISSION FAILED','Score '+score+'  |  Best '+best,'Retry',()=>newGame(cIdx));
+    sfx('lose');showMsg('MISSION FAILED','Score '+score+'  |  Best '+best,'Retry',()=>newGame(cIdx));
   }
 }
 
