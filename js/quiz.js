@@ -51,7 +51,7 @@ function answerQuiz(o){
   if(o===QZ.ans){
     streak++;const b=300*streak;score+=b;openVault();toast('ACCESS GRANTED +'+b);
   }else{
-    streak=0;term.cool=4;hurt(10);spotted=true;shake=12;
+    streak=0;term.cool=4;sfx('bad');hurt(10);spotted=true;shake=12;
     for(const e of E){e.st=1;e.lost=6}
     toast('ALARM! Answer: '+QZ.ans);
   }
@@ -62,5 +62,5 @@ function updateQuiz(dt){
 }
 function openVault(){
   for(let i=0;i<grid.length;i++)if(grid[i]===2)grid[i]=0;
-  term.done=true;buildMap();spark(doc.x,doc.y,'#ffd84d',24);
+  term.done=true;sfx('vault');buildMap();spark(doc.x,doc.y,'#ffd84d',24);
 }
