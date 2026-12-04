@@ -6,7 +6,7 @@ function resetGun(){Object.assign(GUN,GUN0)}
 
 function tryFire(aon){
   if((mouse.down||aon||keys[' '])&&P.cd<=0&&ammo>0){
-    ammo--;P.cd=GUN.rate;P.fl=.06;shake=Math.max(shake,1.5);
+    ammo--;sfx('shot');P.cd=GUN.rate;P.fl=.06;shake=Math.max(shake,1.5);
     B.push({x:P.x+Math.cos(P.a)*16,y:P.y+Math.sin(P.a)*16,vx:Math.cos(P.a)*GUN.speed,vy:Math.sin(P.a)*GUN.speed});
   }
 }
@@ -19,8 +19,8 @@ function updateBullets(dt){
     for(let j=E.length-1;j>=0;j--){
       const e=E[j];
       if(Math.hypot(b.x-e.x,b.y-e.y)<14){
-        e.hp-=GUN.damage;DT.push({x:e.x,y:e.y-16,v:'-'+GUN.damage,l:.8,c:'#ffd84d'});e.fl=.1;e.st=1;e.lost=3;spotted=true;spark(b.x,b.y,'#ff8a8a',6);B.splice(i,1);
-        if(e.hp<=0){score+=100;KF.push({s:'You eliminated a guard +100',l:4});spark(e.x,e.y,'#ff4d5e',18);E.splice(j,1)}
+        e.hp-=GUN.damage;sfx('hit');DT.push({x:e.x,y:e.y-16,v:'-'+GUN.damage,l:.8,c:'#ffd84d'});e.fl=.1;e.st=1;e.lost=3;spotted=true;spark(b.x,b.y,'#ff8a8a',6);B.splice(i,1);
+        if(e.hp<=0){score+=100;sfx('kill');onKill();KF.push({s:'You eliminated a guard +100',l:4});spark(e.x,e.y,'#ff4d5e',18);E.splice(j,1)}
         break;
       }
     }
