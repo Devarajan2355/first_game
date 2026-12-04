@@ -25,7 +25,7 @@ function drawChar(x,y,a,body,helm,acc,isP){
 function drawCharacters(){
   // characters
   for(const e of E){
-    drawChar(e.x,e.y,e.a,e.fl>0?'#ffffff':'#8a2430','#2a0d12','#ff3b4d',false);
+    drawChar(e.x,e.y,e.a,e.fl>0?'#ffffff':e.col,'#2a0d12','#ff3b4d',false);
     if(e.hp<e.mh||e.st){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(e.x-14,e.y-26,28,5);ctx.fillStyle='#ff4d5e';ctx.fillRect(e.x-13,e.y-25,26*e.hp/e.mh,3)}
   }
   drawChar(P.x,P.y,P.a,'#2f6bff','#16213f','#4dd2ff',true);
