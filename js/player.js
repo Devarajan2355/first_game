@@ -14,7 +14,7 @@ function updatePlayer(dt){
     else if(k>.25){ax=dx;ay=dy;aon=true}
   }
   const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
-  move(P,mx*190*dt,my*190*dt,11);
+  move(P,mx*SPD*dt,my*SPD*dt,11);
   if(aon)P.a=Math.atan2(ay,ax);
   else if(usedMouse)P.a=Math.atan2(mouse.y/z+camY-P.y,mouse.x/z+camX-P.x);
   else if(ml>.1)P.a=Math.atan2(my,mx);
