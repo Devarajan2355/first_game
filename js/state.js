@@ -2,7 +2,7 @@
 
 // ---- State ----
 let grid,P,E,B,EB,PK,PS,doc,exit;
-let hp=100,ammo=0,score=0,lvl=1,best=0,cIdx=0,hasDoc=false,spotted=false;
+let maxHp=100,hp=100,ammo=0,score=0,lvl=1,best=0,cIdx=0,hasDoc=false,spotted=false;
 let state='menu',t=0,shake=0,msgT=0,msgTxt='',last=performance.now();
 let dpr=1,z=1,camX=0,camY=0,usedMouse=false;
 const keys={},mouse={x:0,y:0,down:false},sticks={};
