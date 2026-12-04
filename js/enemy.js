@@ -9,7 +9,7 @@ function updateEnemies(dt){
     const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
     const da=Math.abs(Math.atan2(Math.sin(ang-e.a),Math.cos(ang-e.a)));
     const see=d<SIGHT&&(e.st||da<.6)&&los(e.x,e.y,P.x,P.y);
-    if(see){if(!e.st)shake=Math.max(shake,4);e.st=1;e.lost=3;spotted=true}
+    if(see){if(!e.st){shake=Math.max(shake,4);sfx('spot')}e.st=1;e.lost=3;spotted=true}
     else if(e.st){e.lost-=dt;if(e.lost<=0)e.st=0}
     const sp=(60+lvl*6)*C.spd*(e.spd||1);
     if(e.st){
@@ -20,7 +20,7 @@ function updateEnemies(dt){
       if(see&&e.cd<=0){
         e.cd=Math.max(.55,1.2-lvl*.05)/C.spd*1.2;
         const s=ang+(Math.random()-.5)*.25;
-        EB.push({x:e.x+Math.cos(s)*16,y:e.y+Math.sin(s)*16,vx:Math.cos(s)*270,vy:Math.sin(s)*270});
+        sfx('eshot');EB.push({x:e.x+Math.cos(s)*16,y:e.y+Math.sin(s)*16,vx:Math.cos(s)*270,vy:Math.sin(s)*270});
       }
     }else{
       const tx=e.pts[e.tg*2],ty=e.pts[e.tg*2+1],ddx=tx-e.x,ddy=ty-e.y,dd=Math.hypot(ddx,ddy);
