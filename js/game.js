@@ -2,23 +2,18 @@
 
 // ---- Level setup ----
 function startLevel(){
-  grid=new Uint8Array(W*H);
-  for(let i=0;i<W;i++)grid[i]=grid[(H-1)*W+i]=1;
-  for(let j=0;j<H;j++)grid[j*W]=grid[j*W+W-1]=1;
-  for(const[a,b,c,d]of R)for(let y=b;y<b+d;y++)for(let x=a;x<a+c;x++)grid[y*W+x]=1;
-  P={x:2.5*T,y:11*T,a:0,cd:0,hurt:0,fl:0};
-  exit={x:2.5*T,y:11*T};
-  doc={x:29.5*T,y:10.5*T};
+  const g=genBase();
+  P={x:g.sx,y:g.sy,a:0,cd:0,hurt:0,fl:0};
+  exit={x:g.sx,y:g.sy};
   hasDoc=false;spotted=false;
-  if(lvl>1)hp=Math.min(100,hp+25);
+  if(lvl>1)hp=Math.min(maxHp,hp+25);
   ammo=Math.max(ammo,30);
   B=[];EB=[];PS=[];DT=[];KF=[];buildMap();
-  PK=PK0.map(p=>({x:p[0]*T,y:p[1]*T,t:p[2]}));
-  const n=Math.min(EN.length,5+lvl);
-  E=EN.slice(0,n).map(p=>({x:p[0]*T,y:p[1]*T,a:0,pts:[p[0]*T,p[1]*T,p[2]*T,p[3]*T],tg:1,hp:lvl>=4?150:100,mh:lvl>=4?150:100,st:0,lost:0,cd:1,fl:0}));
+  PK=g.pk;
+  E=g.es.map(p=>({x:p.x1,y:p.y1,a:0,pts:[p.x1,p.y1,p.x2,p.y2],tg:1,hp:p.hp,mh:p.hp,st:0,lost:0,cd:1,fl:0,spd:p.spd,col:p.col}));
 }
 function newGame(i){
-  cIdx=i;score=0;lvl=1;hp=100;ammo=0;
+  cIdx=i;score=0;lvl=1;maxHp=100;hp=100;ammo=0;streak=0;resetGun();resetUpgrades();
   startLevel();state='play';
   $('menu').classList.add('hide');$('msg').classList.add('hide');
   toast(COUNTRIES[i].op);
@@ -32,13 +27,14 @@ function update(dt){
   updateBullets(dt);
   updateEffects(dt);
   updatePickups();
+  updateTerminal(dt);
   checkMission();
 }
 
 // ---- Loop ----
 function loop(n){
   const dt=Math.min(.033,(n-last)/1000);last=n;
-  if(state==='play')update(dt);
+  if(state==='play')update(dt);else if(state==='quiz')updateQuiz(dt);
   if(state!=='menu'&&P)draw();
   requestAnimationFrame(loop);
 }
