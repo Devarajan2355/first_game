@@ -1,7 +1,8 @@
 // gun.js - weapon settings, shooting, bullets
 
 // Change these numbers to tune the gun
-const GUN={name:'Spy Pistol',damage:50,rate:.16,speed:620,pickup:20};
+const GUN0={damage:50,rate:.16,speed:620,pickup:20},GUN=Object.assign({name:'Spy Pistol'},GUN0);
+function resetGun(){Object.assign(GUN,GUN0)}
 
 function tryFire(aon){
   if((mouse.down||aon||keys[' '])&&P.cd<=0&&ammo>0){
