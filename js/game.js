@@ -8,7 +8,7 @@ function startLevel(){
   hasDoc=false;spotted=false;
   if(lvl>1)hp=Math.min(maxHp,hp+25);
   ammo=Math.max(ammo,30);
-  B=[];EB=[];PS=[];DT=[];KF=[];buildMap();
+  B=[];EB=[];PS=[];DT=[];KF=[];buildMap();resetFeel();genHazards(g);
   PK=g.pk;
   E=g.es.map(p=>({x:p.x1,y:p.y1,a:0,pts:[p.x1,p.y1,p.x2,p.y2],tg:1,hp:p.hp,mh:p.hp,st:0,lost:0,cd:1,fl:0,spd:p.spd,col:p.col}));
 }
@@ -28,12 +28,15 @@ function update(dt){
   updateEffects(dt);
   updatePickups();
   updateTerminal(dt);
+  updateHazards(dt);
+  updateFeel(dt);
   checkMission();
+  audioTick(dt);
 }
 
 // ---- Loop ----
 function loop(n){
-  const dt=Math.min(.033,(n-last)/1000);last=n;
+  const raw=Math.min(.033,(n-last)/1000);last=n;if(slowT>0)slowT-=raw;const dt=raw*(slowT>0?.35:1);
   if(state==='play')update(dt);else if(state==='quiz')updateQuiz(dt);
   if(state!=='menu'&&P)draw();
   requestAnimationFrame(loop);
