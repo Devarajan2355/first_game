@@ -45,7 +45,7 @@ function drawHUD(w,h,C){
     const hasL=Object.values(sticks).some(s=>s.side==='L'),hasR=Object.values(sticks).some(s=>s.side==='R');
     ctx.globalAlpha=.4;ctx.strokeStyle='#fff';ctx.lineWidth=3;
     if(!hasL){ctx.beginPath();ctx.arc(90,h-90,44,0,6.283);ctx.stroke()}
-    if(!hasR){ctx.fillStyle='rgba(255,80,80,.6)';ctx.beginPath();ctx.arc(w-90,h-90,38,0,6.283);ctx.fill();ctx.stroke();
+    if(false){ctx.fillStyle='rgba(255,80,80,.6)';ctx.beginPath();ctx.arc(w-90,h-90,38,0,6.283);ctx.fill();ctx.stroke();
       ctx.beginPath();ctx.moveTo(w-90,h-110);ctx.lineTo(w-90,h-70);ctx.moveTo(w-110,h-90);ctx.lineTo(w-70,h-90);ctx.stroke()}
     ctx.globalAlpha=1;
   }
