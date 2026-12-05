@@ -1,5 +1,5 @@
 // player.js - third-person movement (relative to the camera), damage
-function hurt(n){hp-=n;sfx('hurt');vib(60);DT.push({x:P.x,y:P.y-16,v:'-'+n,l:.8,c:'#ff4d5e'});P.hurt=1;shake=10;spark(P.x,P.y,'#ff4d5e',8)}
+function hurt(n){n=Math.max(1,Math.round(n*DIFF.dmg));hp-=n;sfx('hurt');vib(60);DT.push({x:P.x,y:P.y-16,v:'-'+n,l:.8,c:'#ff4d5e'});P.hurt=1;shake=10;spark(P.x,P.y,'#ff4d5e',8)}
 
 function updatePlayer(dt){
   let mx=(keys.d?1:0)-(keys.a?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
