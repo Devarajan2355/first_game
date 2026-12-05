@@ -11,5 +11,5 @@ const UPG=[
  ['Gadget kit: +2 smoke, +1 EMP',()=>{GD.smoke+=2;GD.emp+=1}],
  ['Silencer: gunshots make no noise',()=>{GUN.sil=true},()=>!GUN.sil]
 ];
-function resetUpgrades(){SPD=190;SIGHT=260;GUN.sil=false}
+function resetUpgrades(){SPD=190;SIGHT=260*DIFF.sight;GUN.sil=false;applyLoadout()}
 function pickUpgrades(){return shuffle(UPG.filter(u=>!u[2]||u[2]())).slice(0,3)}
