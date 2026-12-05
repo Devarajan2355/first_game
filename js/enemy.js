@@ -16,6 +16,7 @@ function updateEnemies(dt){
   const C=COUNTRIES[cIdx];let anyAlert=false;
   for(const e of E){
     e.fl-=dt;e.cd-=dt;
+    if(e.tut)continue;   // tutorial dummy: harmless
     const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
     const da=Math.abs(angd(ang,e.a));
     const see=d<SIGHT&&(e.st||da<.6)&&los(e.x,e.y,P.x,P.y)&&!smoked(e.x,e.y,P.x,P.y);
