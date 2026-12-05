@@ -8,7 +8,7 @@ function takedown(){
   if(state!=='play')return;
   for(let i=E.length-1;i>=0;i--){
     const e=E[i];
-    if(Math.hypot(e.x-P.x,e.y-P.y)<40&&Math.abs(angd(Math.atan2(P.y-e.y,P.x-e.x),e.a))>2.2){   // player is behind the guard
+    if(!e.boss&&Math.hypot(e.x-P.x,e.y-P.y)<40&&Math.abs(angd(Math.atan2(P.y-e.y,P.x-e.x),e.a))>2.2){   // player is behind the guard
       score+=150;tone(300,60,.15,'triangle',.06);vib(30);onKill();
       KF.push({s:'Silent takedown +150',l:4});spark(e.x,e.y,'#ff4d5e',14);E.splice(i,1);return;
     }
@@ -73,7 +73,7 @@ function updateGadgets(dt){
 // drawn after the darkness layer, in world coordinates
 function drawGadgets(){
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
-  for(const e of E)if(e.st||e.sr>0){ctx.font='bold 20px system-ui,sans-serif';ctx.fillStyle=e.st?'#ff4d5e':'#ffd84d';ctx.fillText(e.st?'!':'?',e.x,e.y-32)}
+  for(const e of E)if(e.st||e.sr>0){ctx.font='bold 20px system-ui,sans-serif';ctx.fillStyle=e.st?'#ff4d5e':'#ffd84d';ctx.save();ctx.translate(e.x,e.y);ctx.rotate(-camR);ctx.fillText(e.st?'!':'?',0,-32);ctx.restore()}
   for(const s of SN){
     if(s.dead){ctx.fillStyle='#333';ctx.fillRect(s.x-5,s.y-5,10,10);continue}
     if(EMP<=0){
@@ -89,15 +89,8 @@ function drawGadgets(){
   }
 }
 
-// ---- keys + on-screen buttons (bottom centre, works on phone) ----
+// ---- keyboard shortcuts (touch buttons live in controls.js) ----
 addEventListener('keydown',e=>{
   if(e.repeat)return;const k=e.key.toLowerCase();
   if(k==='e')takedown();else if(k==='q')useSmoke();else if(k==='f')useEmp();
 });
-const gbar=document.createElement('div');
-gbar.style.cssText='position:fixed;left:50%;bottom:52px;transform:translateX(-50%);display:none;gap:8px;z-index:3';
-function mkBtn(f){const b=document.createElement('button');b.style.cssText='width:56px;min-width:0;height:44px;padding:0;font-size:15px;opacity:.85';b.onpointerdown=e=>{e.preventDefault();f()};gbar.appendChild(b);return b}
-const bT=mkBtn(()=>takedown()),bS=mkBtn(()=>useSmoke()),bE=mkBtn(()=>useEmp()),bP=mkBtn(()=>pause());
-bT.textContent='🗡';bP.textContent='⏸';
-document.body.appendChild(gbar);
-setInterval(()=>{gbar.style.display=state==='play'?'flex':'none';bS.textContent='💨 '+GD.smoke;bE.textContent='⚡ '+GD.emp},150);
