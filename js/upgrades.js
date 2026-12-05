@@ -9,6 +9,7 @@ const UPG=[
  ['Stealth suit: guards see 15% less',()=>{SIGHT=Math.max(160,SIGHT*.85)},()=>SIGHT>165],
  ['Field medic: heal to full',()=>{hp=maxHp}],
  ['Gadget kit: +2 smoke, +1 EMP',()=>{GD.smoke+=2;GD.emp+=1}],
+ ['Quiz hints: +2 (removes 2 wrong answers)',()=>{HINT+=2}],
  ['Silencer: gunshots make no noise',()=>{GUN.sil=true},()=>!GUN.sil]
 ];
 function resetUpgrades(){SPD=190;SIGHT=260*DIFF.sight;GUN.sil=false;applyLoadout()}
