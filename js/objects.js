@@ -15,7 +15,7 @@ function checkMission(){
   const C=COUNTRIES[cIdx];
   // objective
   if(!hasDoc&&Math.hypot(doc.x-P.x,doc.y-P.y)<26){hasDoc=true;score+=500;sfx('good');toast('Documents secured! Return to extraction.')}
-  if(hasDoc&&Math.hypot(exit.x-P.x,exit.y-P.y)<34){
+  if(hasDoc&&missionReady()&&Math.hypot(exit.x-P.x,exit.y-P.y)<34){
     const bonus=1000+(spotted?0:500);score+=bonus;
     if(score>best){best=score;try{localStorage.setItem('sa_best',best)}catch(e){}}
     sfx('win');showMsg('MISSION COMPLETE','Bonus +'+bonus+(spotted?'':' (stealth!)')+'  |  Score '+score+'\nIntel: '+C.fact+'\n\nChoose an upgrade:','Next mission',()=>{lvl++;startLevel();state='play';$('msg').classList.add('hide')},pickUpgrades());
