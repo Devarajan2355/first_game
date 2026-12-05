@@ -23,7 +23,7 @@ function genBase(){
     const ed=[];for(let i=0;i<6;i++){if(i%3<2)ed.push([i,i+1]);if(i<3)ed.push([i,i+3])}
     shuffle(ed);const par=[0,1,2,3,4,5],f=a=>par[a]===a?a:(par[a]=f(par[a]));let extra=2;
     for(const[a,b]of ed){const ra=f(a),rb=f(b);if(ra!==rb){par[ra]=rb;link(RM[a],RM[b])}else if(extra>0&&Math.random()<.5){extra--;link(RM[a],RM[b])}}
-    S=RM[rnd(0,1)*3];D=RM[rnd(0,1)*3+2];M=RM[rnd(0,1)*3+1];
+   const ix=shuffle([0,1,2,3,4,5]),dist=i=>Math.abs(i%3-ix[0]%3)+Math.abs((i/3|0)-(ix[0]/3|0)),di=ix.find(i=>i!==ix[0]&&dist(i)>=2);S=RM[ix[0]];D=RM[di];M=RM[ix.find(i=>i!==ix[0]&&i!==di)];
     dx0=D.x0+1;dy0=D.y0+1;
     doc={x:(dx0+.5)*T,y:(dy0+.5)*T};
     for(let y=dy0-1;y<=dy0+1;y++)for(let x=dx0-1;x<=dx0+1;x++)if(!(x===dx0&&y===dy0)&&grid[y*W+x]===0)grid[y*W+x]=2;
