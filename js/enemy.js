@@ -22,7 +22,7 @@ function updateEnemies(dt){
     if(see){if(!e.st){shake=Math.max(shake,4);sfx('spot')}e.st=1;e.lost=3;e.lx=P.x;e.ly=P.y;e.sr=0;spotted=true}
     else if(e.st){e.lost-=dt;if(e.lost<=0){e.st=0;e.sr=5;e.sx=10}}
     if(e.st&&e.lx==null){e.lx=P.x;e.ly=P.y}
-    const sp=(60+lvl*6)*C.spd*(e.spd||1);
+    const sp=(60+lvl*6)*C.spd*(e.spd||1)*(e.boss&&e.hp<e.mh*.5?1.5:1);
     if(e.st){                       // ALERT: chase, shoot
       anyAlert=true;
       if(see){
@@ -30,8 +30,8 @@ function updateEnemies(dt){
         if(d>170)follow(e,P.x,P.y,sp*1.4,dt,false);
         if(e.cd<=0){
           e.cd=Math.max(.55,1.2-lvl*.05)/C.spd*1.2;
-          const s=ang+(Math.random()-.5)*.25;
-          sfx('eshot');EB.push({x:e.x+Math.cos(s)*16,y:e.y+Math.sin(s)*16,vx:Math.cos(s)*270,vy:Math.sin(s)*270});
+          const n=e.boss&&e.hp<e.mh*.5?3:1;sfx('eshot');   // boss phase 2: 3-round spread
+          for(let k=0;k<n;k++){const s=ang+(Math.random()-.5)*.25+(n>1?(k-1)*.28:0);EB.push({x:e.x+Math.cos(s)*16,y:e.y+Math.sin(s)*16,vx:Math.cos(s)*270,vy:Math.sin(s)*270})}
         }
       }else if(Math.hypot(e.lx-e.x,e.ly-e.y)>24)follow(e,e.lx,e.ly,sp*1.4,dt);   // go to last seen spot
       else e.a+=dt*2.5;
