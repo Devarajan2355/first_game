@@ -59,10 +59,10 @@ function human(o){
     const E=new THREE.Group();E.position.set(sx*.078,.7,-.188);E.rotation.y=PI-sx*.35;U.add(E);
     flat(.058,0,0x10131a,.85,1.3,E);flat(.048,.003,o.eye,.85,1.3,E);flat(.022,.006,0x10131a,.85,1.3,E);flat(.014,.009,0xffffff,1,1,E).position.set(.012,.022,.009);
   }
-  L.t=[-1,1].map(sx=>{
-    const T=new THREE.Group();T.position.set(sx*.2,.9,.08);T.userData.sx=sx;U.add(T);
+  L.t=(o.style==='short'?[]:o.style==='pony'?[0]:[-1,1]).map(sx=>{        // twin tails, one ponytail, or short hair
+    const T=new THREE.Group(),ln=sx?.5:.7;T.position.set(sx*.2,sx?.9:.84,sx?.08:.2);T.userData.sx=sx;U.add(T);
     part(new THREE.SphereGeometry(.04,8,6),o.ac,0,0,0,T);
-    part(new THREE.ConeGeometry(.075,.5,8),o.hr,0,-.27,0,T).rotation.x=PI;return T;
+    part(new THREE.ConeGeometry(.075,ln,8),o.hr,0,-ln/2-.02,0,T).rotation.x=PI;return T;
   });
   L.gp=new THREE.Group();L.gp.position.set(0,.5,0);U.add(L.gp);
   part(new THREE.BoxGeometry(.07,.1,.6),0x39414d,0,0,-.5,L.gp);part(new THREE.BoxGeometry(.03,.03,.35),0x20252d,0,.01,-.95,L.gp);
@@ -145,11 +145,14 @@ function rebuild(C){
   O.scr=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.05),bas(0x4dd2ff));O.scr.position.set(0,.8,.31);O.term.add(tb,O.scr,beam(0x4dd2ff));root.add(O.term);
   O.ex=new THREE.Group();O.ex.position.set(exit.x/K,0,exit.y/K);
   O.ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,.06,8,32),bas(0x2a4a40));O.ring.rotation.x=PI/2;O.ring.position.y=.08;O.exb=beam(0x4dffb8);O.ex.add(O.ring,O.exb);root.add(O.ex);
-  Pm=human({jk:'#2f6bff',sk:0x4a3470,hr:0xff8fb3,eye:0x35d4ff,ac:0x4dd2ff,sock:0x2a2f3d,shoe:0xf4f0e8});root.add(Pm);
+  const K_=window.SKIN;                                                   // chosen character look (skins.js)
+  Pm=human(K_?{jk:K_.jk,sk:K_.sk,hr:K_.hr,eye:K_.eye,ac:K_.ac,sock:K_.sock,shoe:K_.shoe,style:K_.style}:{jk:'#2f6bff',sk:0x4a3470,hr:0xff8fb3,eye:0x35d4ff,ac:0x4dd2ff,sock:0x2a2f3d,shoe:0xf4f0e8});root.add(Pm);
   O.flash=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),bas(0xfff2a8));O.flash.visible=false;root.add(O.flash);
 }
+const HAIRS=[0x3b2530,0x2a2f3b,0x4a3a2a,0x30303a,0x5a2f2f];
 function mkEnemy(e){
-  const m=human({jk:e.col,sk:0x30343a,hr:e.boss?0x8a6a14:0x3b2530,eye:0xff3b4d,ac:0xff3b4d,sock:0x1a1c20,shoe:0x222222});
+  const vk=e.vk===undefined?(e.vk=Math.random()):e.vk;                   // every guard gets its own hair style and colour
+  const m=human({jk:e.col,sk:0x30343a,hr:e.boss?0x8a6a14:HAIRS[Math.floor(vk*97)%5],eye:0xff3b4d,ac:0xff3b4d,sock:0x1a1c20,shoe:0x222222,style:['twin','pony','short'][Math.floor(vk*3)]});
   if(e.boss)m.scale.setScalar(1.3);
   const sec=sector(.6,0xff3c3c),ex=mkSpr(tEx,0xff4d5e),q=mkSpr(tQ,0xffd84d);
   m.add(sec,ex,q);Object.assign(m.userData,{sec,ex,q,bs:e.boss?1.3:1});return m;
@@ -253,6 +256,7 @@ function draw3(){
   ctx.moveTo(x-17,y);ctx.lineTo(x-5,y);ctx.moveTo(x+5,y);ctx.lineTo(x+17,y);ctx.moveTo(x,y-17);ctx.lineTo(x,y-5);ctx.moveTo(x,y+5);ctx.lineTo(x,y+17);ctx.stroke();
 }
 
+window.SA3D={human,anim};                                                 // lets the character screen show a 3D preview
 function install(){
   if(install.done)return;install.done=true;
   const _d=draw;
