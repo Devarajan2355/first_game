@@ -105,7 +105,7 @@ SA.on('tick',dt=>{
     fcd=.45;
     const ratio=Math.hypot(dx,dy)/Math.max(rdt,.001)/Math.max(60,SPD);
     let r=ratio>.75?120:ratio>.5?55:0;
-    if(r>0){r*=(window.SK?SK.feetMult():1)*(easy?.6:D==='Extreme'?1.3:1);makeNoise(P.x,P.y,r)}
+    if(r>0){r*=(window.SK?SK.feetMult():1)*(easy?.6:D==='Extreme'?1.3:1);makeNoise(P.x,P.y,r);if(ratio>.75)SA.stat.loud++}
   }
 
   // which guards can see you right now
