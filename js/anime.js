@@ -3,12 +3,13 @@
 // Works in any script order after the other files have loaded (installs on window 'load', like progression.js).
 (function(){
 const OL='#10131a',TAU=6.283,ST=new Map(),GH=[];
+const STY=['twin','pony','short'],HAIR=['#3b2530','#2a2f3b','#4a3a2a','#30303a','#5a2f2f'];   // guards get different hair so they don't all look the same
 let lastG=null,lastT=0;
 
 // ---- per-character animation state (walk phase, speed, recoil, turn lag) ----
 function stOf(e){
   let s=ST.get(e);
-  if(!s){s={ph:Math.random()*6,px:e.x,py:e.y,k:0,rc:0,pcd:e.cd||0,pa:e.a,tw:0};ST.set(e,s)}
+  if(!s){s={ph:Math.random()*6,px:e.x,py:e.y,k:0,rc:0,pcd:e.cd||0,pa:e.a,tw:0,sty:STY[Math.floor(Math.random()*3)],hr:HAIR[Math.floor(Math.random()*HAIR.length)]};ST.set(e,s)}
   return s;
 }
 function step(e,s,dt){
@@ -25,7 +26,7 @@ function ol(w){ctx.strokeStyle=OL;ctx.lineWidth=w||1.6;ctx.stroke()}
 function fe(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill();ol()}
 
 // one character, seen from above, facing +x
-function draw(s,x,y,a,body,hair,acc,isP,al,sc){
+function draw(s,x,y,a,body,hair,acc,isP,al,sc,sty,skirt){
   const k=s.k,ph=s.ph,sw=Math.sin(ph),T=t;
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=al;if(sc!==1)ctx.scale(sc,sc);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(3,5,14,11,0,0,TAU);ctx.fill();
@@ -45,15 +46,15 @@ function draw(s,x,y,a,body,hair,acc,isP,al,sc){
   ctx.fillStyle='#ffd9bf';ctx.beginPath();ctx.arc(15+rx,-2+ab,2.6,0,TAU);ctx.fill();ctx.beginPath();ctx.arc(10+rx,3-ab,2.6,0,TAU);ctx.fill();
   // upper body twists with each step
   ctx.save();ctx.rotate(sw*.1*k);
-  fe(-6,0,7,12,'#2a2e3b');                                  // skirt hem
+  fe(-6,0,7,12,skirt||'#2a2e3b');                                  // skirt hem
   fe(-1,0,7.5,12.5,body);                                   // jacket
   ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(-1,0,7.5,12.5,0,Math.PI/2,Math.PI*1.5);ctx.fill();   // cel shadow
   ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.ellipse(1,-5,2.5,4,0,0,TAU);ctx.fill();
   ctx.strokeStyle=acc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,6.5,Math.PI*.55,Math.PI*1.45);ctx.stroke();      // scarf ring
   ctx.restore();
   // twin tails swing with speed and turning
-  for(const sd of[-1,1]){
-    const ang=.5+.3*k+Math.sin(T*3+sd+ph*.5)*.07*(1+k),L=13+5*k,bx=-6,by=sd*6;
+  for(const sd of sty==='short'?[]:sty==='pony'?[0]:[-1,1]){                    // twin tails, one ponytail, or short hair
+    const ang=.5+.3*k+Math.sin(T*3+sd+ph*.5)*.07*(1+k),L=(sd?13:18)+5*k,bx=-6,by=sd*6;
     const ex=bx-L*Math.cos(ang),ey=by+sd*L*Math.sin(ang)+s.tw*L*.6;
     ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx-L*.5,by+sd*L*.35+s.tw*L*.2+sd*f*.3,ex,ey);
     ctx.strokeStyle=OL;ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle=hair;ctx.lineWidth=5.4;ctx.stroke();
@@ -84,15 +85,16 @@ function animeChars(){
     const g=GH[i];if(run)g.age+=dt;
     const p=g.age/.7;if(p>=1){GH.splice(i,1);continue}
     g.s.k*=.9;
-    draw(g.s,g.x,g.y,g.a+p*2.2,p<.4?'#ffffff':g.col,g.boss?'#8a6a14':'#3b2530','#ff3b4d',false,1-p,1-.25*p);
+    draw(g.s,g.x,g.y,g.a+p*2.2,p<.4?'#ffffff':g.col,g.boss?'#8a6a14':g.s.hr,'#ff3b4d',false,1-p,1-.25*p,g.s.sty);
   }
   for(const e of E){
     const s=stOf(e);if(run)step(e,s,dt);
-    draw(s,e.x,e.y,e.a,e.fl>0?'#ffffff':e.col,e.boss?'#8a6a14':'#3b2530','#ff3b4d',false,1,1);
+    draw(s,e.x,e.y,e.a,e.fl>0?'#ffffff':e.col,e.boss?'#8a6a14':s.hr,'#ff3b4d',false,1,1,s.sty);
     if(e.hp<e.mh||e.st){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(e.x-14,e.y-26,28,5);ctx.fillStyle='#ff4d5e';ctx.fillRect(e.x-13,e.y-25,26*e.hp/e.mh,3)}
   }
   const sp=stOf(P);if(run)step(P,sp,dt);
-  draw(sp,P.x,P.y,P.a,P.hurt>.5?'#ff7a7a':'#2f6bff','#ff8fb3','#4dd2ff',true,1,1);
+  const K=window.SKIN;                                                       // chosen character look (skins.js), or the default pink agent
+  draw(sp,P.x,P.y,P.a,P.hurt>.5?'#ff7a7a':(K?K.jk:'#2f6bff'),K?K.hr:'#ff8fb3',K?K.ac:'#4dd2ff',true,1,1,K?K.style:'twin',K?K.sk:undefined);
 }
 
 function install(){
