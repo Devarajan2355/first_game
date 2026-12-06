@@ -66,24 +66,24 @@ function useDash(){
   const dur=.16;SK.dash=dur;SK.dv={x:dx*TB.dashDist[lv]/dur,y:dy*TB.dashDist[lv]/dur};
   SK.inv=TB.dashInv[lv]+SK.invB;SK.cd.dash=SK.max('dash');
   try{noise(.25,.14,1400);tone(300,900,.2,'sine',.08)}catch(e){}
-  vib(20);spark(P.x,P.y,'#4dd2ff',10);
+  vib(20);spark(P.x,P.y,'#4dd2ff',10);SA.stat.used.dash=1;
 }
 function useDecoy(){
   if(!ready('decoy')||SK.decoy)return;
   const lv=LV('decoy');let x=P.x+Math.cos(P.a)*34,y=P.y+Math.sin(P.a)*34;
   if(blocked(x,y,8)){x=P.x;y=P.y}
   SK.decoy={x,y,a:P.a,l:TB.decoyDur[lv]+SK.decoyB,n:0};SK.cd.decoy=SK.max('decoy');
-  sfx('pick');pop('DECOY DEPLOYED','#4dd2ff');spark(x,y,'#4dd2ff',16);
+  SA.stat.used.decoy=1;sfx('pick');pop('DECOY DEPLOYED','#4dd2ff');spark(x,y,'#4dd2ff',16);
 }
 function useFocus(){
   if(!ready('focus')||SK.focus>0)return;
   const lv=LV('focus');SK.focus=TB.focusDur[lv];SK.cd.focus=SK.max('focus');
-  try{tone(700,120,.5,'sine',.1)}catch(e){}pop('FOCUS','#4dd2ff');
+  SA.stat.used.focus=1;try{tone(700,120,.5,'sine',.1)}catch(e){}pop('FOCUS','#4dd2ff');
 }
 function useFrag(){
   if(state!=='play'||SK.fragN<=0||SK.cd.frag>0)return;
   const lv=Math.max(1,LV('frag'));SK.fragN--;SK.cd.frag=SK.max('frag');
-  SA.throw(P.x,P.y,P.x+Math.cos(P.a)*280,P.y+Math.sin(P.a)*280,'p',{r:TB.fragR[lv],dmg:TB.fragD[lv]});
+  SA.stat.used.frag=1;SA.throw(P.x,P.y,P.x+Math.cos(P.a)*280,P.y+Math.sin(P.a)*280,'p',{r:TB.fragR[lv],dmg:TB.fragD[lv]});
   try{tone(260,520,.1,'triangle',.08)}catch(e){}
 }
 window.SKUSE={dash:useDash,decoy:useDecoy,focus:useFocus,frag:useFrag};
@@ -188,7 +188,7 @@ function install(){
     el('p',undefined,'Credits: '+SV.cr,ov);
     for(const d of SD){
       const id=d[0],lv=LV(id),cost=d[4]*(lv+1),b=el('button',undefined,undefined,ov);
-      b.innerHTML=d[3]+' <span>'+d[1]+'</span>  <span>Lv '+lv+'/3</span><small>'+d[5]+'  |  '+(lv>=3?'MAX':cost+' credits')+'</small>'+(d[2]?'':'');
+      b.innerHTML=d[3]+' <span>'+d[1]+'</span>  <span>Lv '+lv+'/3</span><small>'+d[5]+'  |  '+(lv>=3?'MAX':cost+' credits')+'</small>';
       b.style.opacity=lv>=3||SV.cr>=cost?1:.45;
       b.onclick=()=>{
         if(lv>=3)return;
