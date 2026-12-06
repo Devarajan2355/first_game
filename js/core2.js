@@ -5,7 +5,7 @@
 (function(){
 if(window.SA)return;
 const TAU=6.283;
-const SA=window.SA={ev:{},fx:[],dec:[],bodies:[],bombs:[],booms:[],snap:new Map(),hit:0,hitK:false,tt:0,lastBlast:null,warned:0};
+const SA=window.SA={ev:{},fx:[],dec:[],bodies:[],bombs:[],booms:[],snap:new Map(),hit:0,hitK:false,tt:0,lastBlast:null,warned:0,stat:{loud:0,blasts:0,used:{}}};
 SA.on=(n,f)=>{(SA.ev[n]=SA.ev[n]||[]).push(f)};
 SA.emit=(n,a,b)=>{for(const f of SA.ev[n]||[]){try{f(a,b)}catch(err){console.error('SA '+n,err)}}};
 SA.rr=(a,b)=>a+Math.random()*(b-a);                       // random float (never used while a level is generated)
@@ -70,7 +70,7 @@ function updBombs(dt){
 
 // ---- explosion: visuals + damage (guards, player, cameras, snipers) ----
 SA.blast=function(x,y,r,dE,dP,src){
-  SA.lastBlast={x,y,t:SA.tt};
+  SA.lastBlast={x,y,t:SA.tt};if(src==='p')SA.stat.loud++;
   try{noise(.6,.45,700);tone(120,28,.55,'sawtooth',.22)}catch(e){}
   shake=Math.max(shake,16);
   SA.booms.push({x,y,r,l:.55,m:.55});
@@ -84,7 +84,7 @@ SA.blast=function(x,y,r,dE,dP,src){
     if(d>r+10)continue;if(d>r*.35&&!los(x,y,e.x,e.y))continue;
     const k=1-Math.min(1,d/(r+10))*.65,dm=Math.round(dE*k*(e.sh&&src==='p'?.7:1));
     SA.hurtE(e,dm,src==='p',src==='p'?'#ffb347':'#ff9a4d');
-    if(e.hp<=0)SA.killE(e,100,src==='p'?'Explosion kill +100':'Friendly fire +100');
+    if(e.hp<=0){SA.killE(e,100,src==='p'?'Explosion kill +100':'Friendly fire +100');if(src==='p')SA.stat.blasts++}
   }
   const dp=Math.hypot(P.x-x,P.y-y);
   if(dp<r&&(dp<r*.35||los(x,y,P.x,P.y)))hurt(Math.max(1,Math.round(dP*(1-dp/r*.6))));
@@ -122,7 +122,7 @@ SA.tick=function(dt){
   SA.emit('tick',dt);
 };
 SA.reset=function(){
-  SA.fx.length=0;SA.dec.length=0;SA.bodies.length=0;SA.bombs.length=0;SA.booms.length=0;SA.lastBlast=null;
+  SA.fx.length=0;SA.dec.length=0;SA.bodies.length=0;SA.bombs.length=0;SA.booms.length=0;SA.lastBlast=null;SA.stat={loud:0,blasts:0,used:{}};
   SA.snapAll();SA.emit('level');
 };
 
