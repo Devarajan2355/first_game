@@ -5,17 +5,13 @@ Run it once from the repo root (the folder that contains index.html):
 
     python3 apply_upgrade.py
 
-The new files (js/core2.js, skills.js, ai2.js, gfx.js, lang2.js) must already be copied into js/.
+The new files (js/core2.js, skills.js, ai2.js, gfx.js, lang2.js, extras.js, heat.js, world2.js, career.js, gfx2.js, lang3.js) must already be copied into js/.
 Every edit checks that its anchor text exists exactly once, skips edits that are already applied,
 and writes a .bak copy of each file the first time it changes it. Nothing else is touched.
 """
 import os, sys
 
 PATCHES = {
-"index.html": [
- ('<script src="js/view3d.js"></script>',
-  '<script src="js/view3d.js"></script>\n<script src="js/core2.js"></script>\n<script src="js/skills.js"></script>\n<script src="js/ai2.js"></script>\n<script src="js/gfx.js"></script>\n<script src="js/lang2.js"></script>'),
-],
 "js/view3d.js": [
  # shadows: guards/props cast, walls + floor receive
  ("const m=new THREE.Mesh(geo,tm(c));m.position.set(x,y,z);",
@@ -65,13 +61,35 @@ PATCHES = {
 ],
 }
 
+
+import re
+V2 = ["core2", "skills", "ai2", "gfx", "lang2", "extras", "heat", "world2", "career", "gfx2", "lang3"]   # must load in THIS order, right after view3d.js
+
+def fix_index():
+    """Puts the v2 script tags in the right order (core2 first). Safe to run many times,
+    and safe if some of the tags are already there in the wrong order."""
+    p = "index.html"
+    src = open(p, encoding="utf-8").read()
+    anchor = '<script src="js/view3d.js"></script>'
+    if src.count(anchor) != 1:
+        print("!! index.html  view3d.js tag not found exactly once - fix the script tags by hand"); return 1
+    out = re.sub(r'<script src="js/(?:%s)\.js"></script>[ \t]*\r?\n?' % "|".join(V2), "", src)
+    out = out.replace(anchor, anchor + "".join('\n<script src="js/%s.js"></script>' % n for n in V2))
+    if out == src:
+        print("   index.html     v2 script tags already in the right order"); return 0
+    if not os.path.exists(p + ".bak"):
+        open(p + ".bak", "w", encoding="utf-8").write(src)
+    open(p, "w", encoding="utf-8").write(out)
+    print("ok index.html     v2 script tags placed after view3d.js (core2 first)")
+    return 0
+
 def main():
     if not os.path.exists("index.html"):
         sys.exit("Run this from the repo root (the folder with index.html).")
-    for need in ("core2","skills","ai2","gfx","lang2"):
+    for need in ("core2","skills","ai2","gfx","lang2","extras","heat","world2","career","gfx2","lang3"):
         if not os.path.exists("js/%s.js" % need):
             sys.exit("Missing js/%s.js - copy the new files into js/ first." % need)
-    bad = 0
+    bad = fix_index()
     for path, edits in PATCHES.items():
         if not os.path.exists(path):
             print("!! %s not found - skipped" % path); bad += 1; continue
