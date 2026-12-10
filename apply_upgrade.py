@@ -5,7 +5,7 @@ Run it once from the repo root (the folder that contains index.html):
 
     python3 apply_upgrade.py
 
-The new files (js/core2.js, skills.js, ai2.js, gfx.js, lang2.js, extras.js, heat.js, world2.js, career.js, gfx2.js, lang3.js) must already be copied into js/.
+The new files (js/core2.js, skills.js, ai2.js, gfx.js, lang2.js, extras.js, heat.js, world2.js, career.js, gfx2.js, base.js, ui2.js, school.js, custom.js, lang3.js) must already be copied into js/.
 Every edit checks that its anchor text exists exactly once, skips edits that are already applied,
 and writes a .bak copy of each file the first time it changes it. Nothing else is touched.
 """
@@ -63,7 +63,7 @@ PATCHES = {
 
 
 import re
-V2 = ["core2", "skills", "ai2", "gfx", "lang2", "extras", "heat", "world2", "career", "gfx2", "lang3"]   # must load in THIS order, right after view3d.js
+V2 = ["display", "core2", "skills", "ai2", "gfx", "lang2", "extras", "heat", "world2", "base", "career", "gfx2", "ui2", "school", "custom", "lang3"]   # must load in THIS order, right after view3d.js
 
 def fix_index():
     """Puts the v2 script tags in the right order (core2 first). Safe to run many times,
@@ -86,7 +86,7 @@ def fix_index():
 def main():
     if not os.path.exists("index.html"):
         sys.exit("Run this from the repo root (the folder with index.html).")
-    for need in ("core2","skills","ai2","gfx","lang2","extras","heat","world2","career","gfx2","lang3"):
+    for need in ("core2","skills","ai2","gfx","lang2","extras","heat","world2","base","career","gfx2","ui2","school","custom","lang3"):
         if not os.path.exists("js/%s.js" % need):
             sys.exit("Missing js/%s.js - copy the new files into js/ first." % need)
     bad = fix_index()
