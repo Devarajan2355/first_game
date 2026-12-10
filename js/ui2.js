@@ -42,7 +42,7 @@ const CSS=`
 #msg #mb2{grid-column:2;grid-row:4}
 #msg button{width:100%;max-width:none}
 @media (max-width:700px){#msg:not(.hide){grid-template-columns:minmax(0,1fr)}#msg #mx,#msg #opts,#msg #mb,#msg #mb2{grid-column:1;grid-row:auto}}
-@media (orientation:landscape) and (max-height:520px){#chars{zoom:.82}}
+@media (orientation:landscape) and (max-height:520px){#chars,#wardrobe{zoom:.82}}
 `;
 function injectCSS(){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
 
@@ -59,15 +59,16 @@ function menuLayout(){
   const career=box&&box.nextElementSibling&&box.nextElementSibling.tagName==='BUTTON'?box.nextElementSibling:null;
   const lang=kids.find(e=>e.tagName==='DIV'&&e!==list&&e!==box&&e.querySelector('button'));
   const bk=box?[...box.children]:[];
-  const diffBox=bk.find(e=>e.tagName==='DIV'),extra=bk.filter(e=>e.tagName==='BUTTON'&&e!==mDaily&&e!==mArm&&e!==mDiff);
+  const gD=typeof mDaily!=='undefined'?mDaily:null,gA=typeof mArm!=='undefined'?mArm:null,gF=typeof mDiff!=='undefined'?mDiff:null;
+  const diffBox=bk.find(e=>e.tagName==='DIV'),extra=bk.filter(e=>e.tagName==='BUTTON'&&e!==gD&&e!==gA&&e!==gF);
   const head=mk('mhead'),cols=mk('mcols'),c1=mk('mcol'),c2=mk('mcol'),c3=mk('mcol');
   const title=document.createElement('div');if(h1)title.appendChild(h1);if(intro)title.appendChild(intro);head.appendChild(title);if(best)head.appendChild(best);
   const h3=(c,txt)=>{const h=document.createElement('h3');h.textContent=txt;c.appendChild(h)};
-  h3(c1,'Missions');if(tut)c1.appendChild(tut);if(list)c1.appendChild(list);if(typeof mDaily!=='undefined'&&mDaily)c1.appendChild(mDaily);
-  h3(c2,'Profile');if(typeof mArm!=='undefined'&&mArm)c2.appendChild(mArm);for(const b of extra)c2.appendChild(b);if(career)c2.appendChild(career);
+  h3(c1,'Missions');if(tut)c1.appendChild(tut);if(list)c1.appendChild(list);if(gD)c1.appendChild(gD);
+  h3(c2,'Profile');if(gA)c2.appendChild(gA);for(const b of extra)c2.appendChild(b);if(career)c2.appendChild(career);
   h3(c3,'Options');if(diffBox)c3.appendChild(diffBox);if(lang)c3.appendChild(lang);
   cols.appendChild(c1);cols.appendChild(c2);cols.appendChild(c3);
-  m.insertBefore(head,m.firstChild);m.insertBefore(cols,head.nextSibling);
+  m.insertBefore(head,m.firstChild);m.insertBefore(cols,head.nextElementSibling);
   if(box)box.style.display='none';                      // only the hidden old difficulty button is left in it
   if(help)m.appendChild(help);
   if(h1)h1.style.marginTop='';if(best)best.style.marginBottom='';
