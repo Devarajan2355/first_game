@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shadow Agent</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -34,6 +34,7 @@
   <p id="qs"></p>
 </div>
 
+<!-- ===== original game (order matters) ===== -->
 <script src="js/config.js"></script>
 <script src="js/state.js"></script>
 <script src="js/utils.js"></script>
@@ -73,18 +74,24 @@
 <script src="js/hacks.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
 <script src="js/view3d.js"></script>
-<script src="js/lang2.js"></script>
-<script src="js/ai2.js"></script>
+
+<!-- ===== v2 upgrade (core2.js must come first; display.js works anywhere) ===== -->
+<script src="js/display.js"></script>
 <script src="js/core2.js"></script>
-<script src="js/gfx.js"></script>
 <script src="js/skills.js"></script>
-<script src="js/world2.js"></script>
-<script src="js/career.js"></script>
+<script src="js/ai2.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/lang2.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/heat.js"></script>
+<script src="js/world2.js"></script>
+<script src="js/base.js"></script>
+<script src="js/career.js"></script>
 <script src="js/gfx2.js"></script>
 <script src="js/ui2.js"></script>
 <script src="js/school.js"></script>
-<script src="js/base.js"></script>
 <script src="js/custom.js"></script>
+<script src="js/lang3.js"></script>
+
 </body>
 </html>
