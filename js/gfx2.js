@@ -281,6 +281,7 @@ function init3D(){
     if(doc){ring(doc.x,doc.y,72,'rgba(255,216,77,.3)',4,[12,10]);ring(doc.x,doc.y,92,'rgba(255,216,77,.16)',2)}
     if(term){g.fillStyle='rgba(77,210,255,.10)';g.fillRect(term.x-28,term.y-24,56,48);g.strokeStyle='rgba(77,210,255,.3)';g.lineWidth=2;g.strokeRect(term.x-28,term.y-24,56,48);
       g.beginPath();g.moveTo(term.x-28,term.y);g.lineTo(term.x+28,term.y);g.moveTo(term.x,term.y-24);g.lineTo(term.x,term.y+24);g.stroke()}
+    try{if(window.BASE&&BASE.paint)BASE.paint(g)}catch(err){console.error('base floor',err)}      // base.js: stencils for the room roles
     map.anisotropy=Math.min(8,(R3.capabilities&&R3.capabilities.getMaxAnisotropy&&R3.capabilities.getMaxAnisotropy())||4);
     map.needsUpdate=true;
   }
